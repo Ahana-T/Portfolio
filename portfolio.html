@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Ahana Tola</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:linear-gradient(135deg,#0b1020,#141a34,#1a1f4d);
+  color:#f1f5f9;
+  overflow-x:hidden;
+}
+
+/* PARTICLES */
+#particles-js{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(10,15,40,0.85);
+  backdrop-filter:blur(12px);
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+nav h2{ color:#7dd3fc; }
+nav ul{ display:flex; gap:25px; }
+nav ul li{ list-style:none; }
+nav ul li a{
+  color:#f1f5f9;
+  text-decoration:none;
+  position:relative;
+}
+nav ul li a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#7dd3fc;
+  transition:0.3s;
+}
+nav ul li a:hover::after{ width:100%; }
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  padding:120px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* HOME */
+.home-content{
+  max-width:1200px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:60px;
+}
+.home-text h1{
+  font-size:46px;
+}
+.name{ color:#7dd3fc; }
+.cursor{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  background:#7dd3fc;
+  margin-left:5px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+.home-text p{
+  margin:25px 0;
+  line-height:1.9;
+  color:#cbd5f5;
+}
+.btn{
+  display:inline-block;
+  padding:12px 34px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#7dd3fc,#818cf8);
+  color:#020617;
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* IMAGE */
+.home-img img{
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:5px solid #7dd3fc;
+  object-fit:cover;
+  object-position:center top;
+  box-shadow:0 0 45px rgba(125,211,252,0.6);
+}
+
+/* CENTER */
+.center{
+  max-width:1100px;
+  width:100%;
+  text-align:center;
+  background:rgba(15,23,60,0.85);
+  padding:60px 45px;
+  border-radius:26px;
+}
+.center h2{
+  font-size:36px;
+  margin-bottom:35px;
+}
+.center h2::after{
+  content:'';
+  width:70px;
+  height:4px;
+  background:#7dd3fc;
+  display:block;
+  margin:10px auto;
+  border-radius:10px;
+}
+
+/* GRIDS */
+.skills-box,.projects-box,.edu-box,.contact-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.card{
+  background:#0b1020;
+  padding:30px;
+  border-radius:20px;
+}
+.card i{
+  font-size:40px;
+  color:#7dd3fc;
+  margin-bottom:15px;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 35px rgba(129,140,248,0.5);
+}
+
+/* CONTACT */
+.contact a{
+  color:#f1f5f9;
+  text-decoration:none;
+  display:block;
+  margin-top:10px;
+}
+.contact a:hover{ color:#7dd3fc; }
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:25px;
+  background:#0b1020;
+  color:#94a3b8;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .home-content{
+    flex-direction:column-reverse;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+  <h2>Ahana Tola</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section class="home" id="home">
+  <div class="home-content">
+    <div class="home-text">
+      <h1>Hello, I'm <span class="name" id="typing"></span><span class="cursor"></span></h1>
+      <p>
+        Computer Engineering student with a strong interest in frontend development,
+        interactive web interfaces, and assistive technology solutions.
+      </p>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+    <div class="home-img">
+      <img src="profile.jpeg" alt="Ahana Tola">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="center">
+    <h2>About Me</h2>
+    <p>
+      I am a third-year Computer Engineering student who enjoys transforming ideas into
+      functional, user-focused web experiences. My academic background has helped me
+      develop strong fundamentals in programming, data structures, and software design.
+      I am particularly interested in frontend development, animation-driven interfaces,
+      and technology that creates meaningful real-world impact.
+    </p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="center">
+    <h2>Education</h2>
+    <div class="edu-box">
+      <div class="card">
+        <h3>Bachelor of Engineering – Computer Engineering</h3>
+        <p>Ajeenkya DY Patil School of Engineering<br>Currently Pursuing (Third Year)</p>
+      </div>
+      <div class="card">
+        <h3>Diploma in Computer Engineering</h3>
+        <p>MAEER’s MIT Polytechnic, Pune</p>
+      </div>
+      <div class="card">
+        <h3>Secondary School (10th)</h3>
+        <p>Erin N. Nagarvala Day School</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="center">
+    <h2>Technical Skills</h2>
+    <div class="skills-box">
+      <div class="card"><i class="fab fa-html5"></i><h3>HTML</h3></div>
+      <div class="card"><i class="fab fa-css3-alt"></i><h3>CSS</h3></div>
+      <div class="card"><i class="fab fa-js"></i><h3>JavaScript</h3></div>
+      <div class="card"><i class="fab fa-react"></i><h3>React.js</h3></div>
+      <div class="card"><i class="fas fa-project-diagram"></i><h3>Data Structures</h3></div>
+      <div class="card"><i class="fab fa-github"></i><h3>Git & GitHub</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="center">
+    <h2>Projects</h2>
+    <div class="projects-box">
+      <div class="card"><i class="fas fa-glasses"></i><h3>Super Sonic Glasses</h3></div>
+      <div class="card"><i class="fas fa-hand"></i><h3>Sign Language Detection</h3></div>
+      <div class="card"><i class="fas fa-film"></i><h3>JavaScript Movie App</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="center contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <div class="card"><i class="fas fa-envelope"></i><a href="mailto:ahanatola49@gmail.com">ahanatola49@gmail.com</a></div>
+      <div class="card"><i class="fas fa-phone"></i><a href="tel:8055899030">8055899030</a></div>
+      <div class="card"><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/ahana-tola-6470b22b2/" target="_blank">LinkedIn</a></div>
+      <div class="card"><i class="fab fa-github"></i><a href="https://github.com/Ahana-T/Ahana" target="_blank">GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ahana Tola | All Rights Reserved
+</footer>
+
+<script>
+/* Typing Effect */
+const text="Ahana Tola";
+let i=0;
+(function type(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i++);
+    setTimeout(type,120);
+  }
+})();
+
+/* GSAP */
+gsap.from("nav",{y:-80,opacity:0,duration:1});
+gsap.from(".home-text",{x:-80,opacity:0,duration:1,delay:0.5});
+gsap.from(".home-img img",{scale:0.7,opacity:0,duration:1,delay:0.8});
+
+gsap.utils.toArray(".center").forEach(sec=>{
+  gsap.from(sec,{
+    scrollTrigger:{trigger:sec,start:"top 80%"},
+    y:80,opacity:0,duration:1
+  });
+});
+
+/* PARTICLES */
+particlesJS("particles-js",{
+  particles:{
+    number:{value:70},
+    color:{value:"#7dd3fc"},
+    size:{value:3},
+    move:{speed:2},
+    line_linked:{enable:true,color:"#818cf8"}
+  }
+});
+</script>
+
+</body>
+</html>
